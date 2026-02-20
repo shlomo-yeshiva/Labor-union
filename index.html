@@ -191,15 +191,14 @@
 
         /* שיפור עיצוב כרטיסיות מכתבים */
         .content-box > div[style*="background: linear-gradient"] {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.2s ease;
             position: relative;
             overflow: hidden;
         }
 
         .content-box > div[style*="background: linear-gradient"]:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3), 0 10px 20px rgba(0, 0, 0, 0.15);
-            border-color: #FFD700;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         /* שיפור עיצוב כפתורים */
@@ -244,6 +243,285 @@
             }
         }
 
+        /* אנימציה של טקסט שיורד מלמעלה - אפקט יפה */
+        @keyframes slideDownFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* אנימציה של כותרת שיורדת מלמעלה עם אפקט בולט */
+        @keyframes titleSlideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.9);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(-10px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* אנימציה של כרטיסיות הסכמות שיורדות מלמעלה */
+        @keyframes cardSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-60px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* אנימציה לכרטיסיה מלאת רוחב קופצת מימין */
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* אנימציה לכרטיסיה מלאת רוחב קופצת משמאל */
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* עיצוב כרטיסיות קטנות לראשי האיגוד - תמונה ברקע עם גרדיאנט */
+        /* קונטיינר חיצוני - 3 כרטיסיות במרכז */
+        .full-width-leader-card-container {
+            width: 100%;
+            padding: 60px 0;
+            margin: 0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2%;
+            background-color: #f3eed7;
+            position: relative;
+        }
+        
+        /* כרטיסיה כהה עם unfold-box */
+        .full-width-leader-card {
+            position: relative;
+            width: 20%;
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        /* תמונה קטנה של המנהיג */
+        .full-width-leader-card .leader-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            margin: 0 auto 12px;
+            display: block;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .full-width-leader-card .leader-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+        }
+        
+        .full-width-leader-card.open {
+            /* אין צורך בשינוי - הטקסט מתרחב אוטומטית */
+        }
+
+        /* תוכן הכרטיסיה */
+        .full-width-leader-card .leader-content-section {
+            position: relative;
+            width: 100%;
+        }
+        
+        .full-width-leader-card .leader-title-bar {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 6px 12px;
+            text-align: center;
+            font-size: 0.85em;
+            font-weight: 600;
+            font-family: Arial, Helvetica, sans-serif;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .full-width-leader-card .leader-name {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-bottom: 5px;
+            text-align: right;
+            line-height: 1.3;
+        }
+
+        .full-width-leader-card .leader-location {
+            font-size: 0.85em;
+            color: #e0e0e0;
+            font-weight: 500;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+
+        /* unfold-content - התוכן שמתקפל - אותו קצב לפתיחה וסגירה */
+        .full-width-leader-card .leader-description {
+            max-height: 140px;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out;
+            position: relative;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.9em;
+            line-height: 1.6;
+            text-align: right;
+        }
+        
+        .full-width-leader-card.open .leader-description {
+            max-height: 2000px;
+            transition: max-height 0.7s ease-in-out;
+        }
+        
+        /* fade-mask - מסכה כהה בקצה - אותו קצב */
+        .full-width-leader-card .fade-mask {
+            position: absolute;
+            bottom: 45px;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, #1a1a1a);
+            transition: opacity 0.7s ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .full-width-leader-card.open .fade-mask {
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+        }
+        
+        .full-width-leader-card .leader-description p {
+            margin-bottom: 8px;
+        }
+        
+        /* כפתור קרא עוד */
+        .read-more-btn {
+            display: block;
+            margin: 8px auto 0;
+            padding: 8px 18px;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.85em;
+            transition: background 0.3s ease;
+        }
+        
+        .read-more-btn:hover {
+            background: #444;
+        }
+
+        .full-width-leader-card .leader-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* עיצוב רספונסיבי לכרטיסיות מלאות רוחב */
+        @media (max-width: 768px) {
+            .full-width-leader-card-container {
+                grid-template-columns: 1fr !important;
+                padding: 40px 15px !important;
+                gap: 25px !important;
+            }
+            
+            .full-width-leader-card {
+                min-width: 100% !important;
+                height: 400px !important;
+            }
+            
+            .full-width-leader-card.expanded {
+                height: auto !important;
+                min-height: 400px !important;
+            }
+            
+            .full-width-leader-card .card-background-image {
+                width: 100% !important;
+                height: 100% !important;
+            }
+            
+            .full-width-leader-card .leader-title-bar {
+                top: 15px !important;
+                right: 15px !important;
+                font-size: 0.85em !important;
+                padding: 7px 12px !important;
+                min-width: 120px !important;
+            }
+
+            .full-width-leader-card .leader-content-section {
+                padding: 25px 18px !important;
+            }
+            
+            .full-width-leader-card .leader-name {
+                font-size: 1.3em !important;
+                margin-top: 12px !important;
+            }
+            
+            .full-width-leader-card .leader-location {
+                font-size: 0.9em !important;
+                margin-bottom: 12px !important;
+            }
+            
+            .full-width-leader-card .leader-description {
+                font-size: 0.85em !important;
+                font-family: Arial, Helvetica, sans-serif !important;
+                max-height: 180px !important;
+            }
+            
+            .full-width-leader-card.expanded .leader-description {
+                max-height: 2000px !important;
+            }
+            
+            .full-width-leader-card .leader-description:not(.expanded)::after {
+                height: 55px !important;
+            }
+            
+            .read-more-btn {
+                font-size: 0.85em !important;
+                padding: 9px 22px !important;
+                margin-top: auto !important;
+            }
+        }
+
         .news-card {
             animation: fadeInUp 0.6s ease-out;
         }
@@ -255,6 +533,83 @@
         .news-card:nth-child(5) { animation-delay: 0.5s; }
         .news-card:nth-child(6) { animation-delay: 0.6s; }
 
+        /* אנימציה לכותרת הסכמות - יורדת מלמעלה */
+        .agreements-title {
+            animation: titleSlideDown 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        /* אנימציה לכרטיסיות הסכמות - יורדות מלמעלה עם עיכובים */
+        .agreement-card {
+            animation: cardSlideDown 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .agreement-card:nth-child(1) { 
+            animation-delay: 0.2s; 
+        }
+        .agreement-card:nth-child(2) { 
+            animation-delay: 0.4s; 
+        }
+        .agreement-card:nth-child(3) { 
+            animation-delay: 0.6s; 
+        }
+        .agreement-card:nth-child(4) { 
+            animation-delay: 0.8s; 
+        }
+        .agreement-card:nth-child(5) { 
+            animation-delay: 1s; 
+        }
+        .agreement-card:nth-child(6) { 
+            animation-delay: 1.2s; 
+        }
+
+        /* אנימציה לכל הכותרות - יורדות מלמעלה */
+        .page-content h1,
+        .page-content h2 {
+            animation: slideDownFromTop 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .page-content h3 {
+            animation: slideDownFromTop 0.7s ease-out;
+            animation-delay: 0.2s;
+            animation-fill-mode: both;
+        }
+
+        /* אנימציה לטקסטים - יורדים מלמעלה */
+        .page-content p {
+            animation: slideDownFromTop 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .page-content p:nth-of-type(1) { animation-delay: 0.1s; }
+        .page-content p:nth-of-type(2) { animation-delay: 0.2s; }
+        .page-content p:nth-of-type(3) { animation-delay: 0.3s; }
+        .page-content p:nth-of-type(4) { animation-delay: 0.4s; }
+        .page-content p:nth-of-type(5) { animation-delay: 0.5s; }
+        .page-content p:nth-of-type(6) { animation-delay: 0.6s; }
+
+        /* אנימציה לכרטיסיות מידע - יורדות מלמעלה */
+        .info-card,
+        .contact-card {
+            animation: cardSlideDown 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .info-card:nth-child(1),
+        .contact-card:nth-child(1) { 
+            animation-delay: 0.2s; 
+        }
+        .info-card:nth-child(2),
+        .contact-card:nth-child(2) { 
+            animation-delay: 0.4s; 
+        }
+        .info-card:nth-child(3),
+        .contact-card:nth-child(3) { 
+            animation-delay: 0.6s; 
+        }
+
 
         html,
         body { /* עיצוב בסיסי לכל הדף - רקע ופונטים */
@@ -262,6 +617,7 @@
             padding: 0; /* ביטול רווחים פנימיים - תוכן הדף יתחיל מהקצה */
             font-family: 'Frank Ruhl Libre', serif; /* פונט עברי יפה */
             background-color: #F0F0E6; /* רקע לבן-קרם - צבע הדף */
+            color: #8B7355; /* צבע טקסט חום כהה */
             overflow-x: hidden;  /* מונע גלילה אופקית */
             max-width: 100vw; /* רוחב מקסימלי - לא יעבור את רוחב המסך */
             box-sizing: border-box; /* חישוב גודל כולל padding - מונע בעיות גודל */
@@ -561,6 +917,8 @@
             font-weight: bold;
             font-family: 'Frank Ruhl Libre', serif;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-50px); /* התחלה מלמעלה */
         }
 
         .page-content h2 {
@@ -571,6 +929,8 @@
             font-weight: bold;
             font-family: 'Frank Ruhl Libre', serif;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-50px); /* התחלה מלמעלה */
         }
 
         .page-content h3 {
@@ -579,6 +939,8 @@
             font-weight: bold;
             font-family: 'Frank Ruhl Libre', serif;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-40px); /* התחלה מלמעלה */
         }
 
         .page-content p {
@@ -589,6 +951,8 @@
             font-weight: bold;
             font-family: 'Frank Ruhl Libre', serif;
             margin: 6px 0;
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-30px); /* התחלה מלמעלה */
         }
 
         .info-grid,
@@ -630,6 +994,83 @@
             flex-shrink: 0;
             margin: 0;
             border: 2px solid #D4AF37; /* מסגרת זהב */
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-60px) scale(0.95); /* התחלה מלמעלה */
+        }
+
+        /* עיצוב מיוחד להסכמות - כרטיסיות מעוגלות עם צל יפה */
+        .agreements-section {
+            background-color: #F0F0E6; /* רקע קרם בהיר כמו בתמונה */
+            padding: 40px 20px;
+            margin: 30px auto;
+            max-width: 95%;
+            overflow: hidden; /* מונע גלילה אופקית */
+        }
+
+        .agreements-title {
+            color: #2C1810; /* צבע כהה מאוד כמו בתמונה */
+            font-family: 'Frank Ruhl Libre', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: none;
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-80px); /* התחלה מלמעלה */
+        }
+
+        .agreements-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .agreement-card {
+            background-color: #F5F5DC; /* רקע קרם בהיר */
+            border-radius: 12px; /* פינות מעוגלות יפות */
+            padding: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1); /* צל יפה שמעלה את הכרטיסיה */
+            border: 1px solid rgba(212, 175, 55, 0.2); /* מסגרת עדינה */
+            transition: all 0.3s ease;
+            max-width: 350px;
+            flex: 0 1 auto;
+            position: relative;
+            overflow: hidden;
+            opacity: 0; /* התחלה שקופה לאנימציה */
+            transform: translateY(-60px) scale(0.95); /* התחלה מלמעלה */
+        }
+
+        .agreement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .agreement-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+
+        /* עיצוב רספונסיבי להסכמות */
+        @media (max-width: 768px) {
+            .agreements-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .agreement-card {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .agreements-title {
+                font-size: 2rem;
+            }
         }
 
         .info-card h3,
@@ -730,15 +1171,6 @@
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
         }
 
-        .opening-hours {
-            background-color: #D4AF37;
-            padding: 20px;
-            border-radius: 15px;
-            color: #8B7355;
-            text-align: center;
-            margin-top: 20px;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 1.0), 0 6px 12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
         .opening-hours {
             background-color: #D4AF37;
             padding: 20px;
@@ -852,7 +1284,6 @@
             border-radius: 8px !important;
             box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
             text-align: right !important;
-            color: #333333 !important;
             color: #8B7355 !important;
             font-size: 16px !important;
             line-height: 1.2 !important;
@@ -2178,26 +2609,59 @@
                 font-size: 1.5em !important;
             }
             
-            /* קונטיינר עם 3 עיגולים */
-            .hero-section + div {
-                flex-direction: column !important;
-                padding: 40px 20px !important;
-                gap: 30px !important;
+            /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
+            .hero-section + div[style*="background-color: #f3eed7"] {
+                padding: 40px 10px !important;
             }
             
-            .hero-section + div > div {
-                width: 100% !important;
-                margin-left: 0 !important;
+            .full-width-leader-card {
+                width: 95% !important;
+                max-width: 95% !important;
+                margin: 25px auto !important;
+                max-height: none !important;
             }
             
-            /* עיגולי הרבנים */
-            .hero-section + div > div > div > div {
-                width: 150px !important;
-                height: 150px !important;
+            .full-width-leader-card .leader-image-section {
+                flex: 0 0 auto !important;
+                min-width: 200px !important;
+                max-width: 260px !important;
+                padding: 0 !important;
             }
             
-            .hero-section + div > div > div > div h3 {
-                font-size: 1.2em !important;
+            .full-width-leader-card .leader-title-bar {
+                top: 18px !important;
+                font-size: 0.95em !important;
+                padding: 9px 16px !important;
+                min-width: 160px !important;
+            }
+            
+            .full-width-leader-card .leader-image-wrapper {
+                padding: 65px 25px 25px 25px !important;
+            }
+            
+            .full-width-leader-card .leader-image-circle {
+                max-width: calc(100% - 15px) !important;
+                max-height: calc(100% - 15px) !important;
+            }
+            
+            .full-width-leader-card .leader-image-section img {
+                object-fit: cover !important;
+            }
+            
+            .full-width-leader-card .leader-image-circle:hover img {
+                transform: scale(1.18) !important;
+            }
+            
+            .full-width-leader-card .leader-content-section {
+                padding: 25px 20px !important;
+            }
+            
+            .full-width-leader-card .leader-name {
+                font-size: 1.5em !important;
+            }
+            
+            .full-width-leader-card .leader-description {
+                font-size: 0.88em !important;
             }
             
             /* כותרות דפים */
@@ -2263,15 +2727,18 @@
                 font-size: 2em !important;
             }
             
-            /* קונטיינר עם 3 עיגולים */
-            .hero-section + div {
-                padding: 60px 30px !important;
+            /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
+            .hero-section + div[style*="background-color: #f3eed7"] {
+                padding: 50px 15px !important;
             }
             
-            /* עיגולי הרבנים */
-            .hero-section + div > div > div > div {
-                width: 180px !important;
-                height: 180px !important;
+            .full-width-leader-card {
+                width: 90% !important;
+                max-width: 90% !important;
+            }
+            
+            .full-width-leader-card .leader-content-section {
+                padding: 32px 35px !important;
             }
             
             /* כותרות דפים */
@@ -2308,15 +2775,9 @@
                 font-size: 3em !important;
             }
             
-            /* קונטיינר עם 3 עיגולים */
-            .hero-section + div {
-                padding: 80px 40px !important;
-            }
-            
-            /* עיגולי הרבנים */
-            .hero-section + div > div > div > div {
-                width: 200px !important;
-                height: 200px !important;
+            /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
+            .hero-section + div[style*="background-color: #f3eed7"] {
+                padding: 60px 30px !important;
             }
             
             /* כותרות דפים */
@@ -2364,20 +2825,67 @@
                 font-size: 1.2em !important;
             }
             
-            /* קונטיינר עם 3 עיגולים */
-            .hero-section + div {
-                padding: 30px 10px !important;
-                gap: 20px !important;
+            /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
+            .hero-section + div[style*="background-color: #f3eed7"] {
+                padding: 30px 5px !important;
             }
             
-            /* עיגולי הרבנים */
-            .hero-section + div > div > div > div {
-                width: 120px !important;
-                height: 120px !important;
+            .full-width-leader-card {
+                width: 95% !important;
+                max-width: 95% !important;
+                margin: 20px auto !important;
+                border-width: 2px !important;
             }
             
-            .hero-section + div > div > div > div h3 {
-                font-size: 1em !important;
+            .full-width-leader-card .leader-image-section {
+                flex: 0 0 auto !important;
+                min-width: 180px !important;
+                padding: 0 !important;
+            }
+            
+            .full-width-leader-card .leader-title-bar {
+                top: 12px !important;
+                font-size: 0.85em !important;
+                padding: 7px 12px !important;
+                min-width: 140px !important;
+            }
+            
+            .full-width-leader-card .leader-image-wrapper {
+                padding: 55px 20px 20px 20px !important;
+            }
+            
+            .full-width-leader-card .leader-image-circle {
+                max-width: calc(100% - 10px) !important;
+                max-height: calc(100% - 10px) !important;
+            }
+            
+            .full-width-leader-card .leader-image-section img {
+                object-fit: cover !important;
+            }
+            
+            .full-width-leader-card .leader-image-circle:hover img {
+                transform: scale(1.12) !important;
+            }
+            
+            .full-width-leader-card .leader-content-section {
+                padding: 20px 15px !important;
+            }
+            
+            .full-width-leader-card .leader-title-bar {
+                font-size: 0.85em !important;
+                padding: 6px 10px !important;
+            }
+            
+            .full-width-leader-card .leader-name {
+                font-size: 1.3em !important;
+            }
+            
+            .full-width-leader-card .leader-location {
+                font-size: 0.85em !important;
+            }
+            
+            .full-width-leader-card .leader-description {
+                font-size: 0.82em !important;
             }
             
             /* כותרות דפים */
@@ -2421,10 +2929,138 @@
             }
         }
 
-        /* אפקט הקלדה */
+        /* אפקט הקלדה עם cursor מהבהב */
         .typewriter-text {
             overflow: hidden;
-            white-space: normal;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            position: relative;
+            transition: opacity 0.2s ease;
+        }
+        
+        .typewriter-text.typing::after {
+            content: '▊';
+            display: inline-block;
+            width: auto;
+            margin-right: 8px;
+            margin-left: 4px;
+            animation: blink 0.5s infinite;
+            color: #8B4513;
+            font-weight: 900;
+            font-size: 1.3em;
+            vertical-align: middle;
+            line-height: 1.8;
+            opacity: 1;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+        
+        /* אפקט חלק לטקסט שנכתב */
+        .hero-text-description {
+            transition: none;
+        }
+        
+        /* עיצוב רספונסיבי לטקסט על כל רוחב המסך */
+        @media (max-width: 768px) {
+            .hero-text-description {
+                padding: 0 15px !important;
+                min-height: 380px !important;
+                height: 380px !important;
+            }
+            
+            .typewriter-text {
+                font-size: 1.2em !important;
+                line-height: 1.6 !important;
+                min-height: 130px !important;
+            }
+            
+            .hero-text-subtitle {
+                font-size: 1.8em !important;
+                margin-bottom: 30px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text-description {
+                padding: 0 10px !important;
+                min-height: 340px !important;
+                height: 340px !important;
+            }
+            
+            .typewriter-text {
+                font-size: 1em !important;
+                line-height: 1.5 !important;
+                min-height: 120px !important;
+            }
+            
+            .hero-text-subtitle {
+                font-size: 1.5em !important;
+                margin-bottom: 25px !important;
+            }
+            
+            .full-width-leader-card-container {
+                grid-template-columns: 1fr !important;
+                padding: 30px 10px !important;
+                gap: 20px !important;
+            }
+            
+            .full-width-leader-card {
+                height: 380px !important;
+                min-width: 100% !important;
+            }
+            
+            .full-width-leader-card.expanded {
+                height: auto !important;
+                min-height: 380px !important;
+            }
+            
+            .full-width-leader-card .leader-content-section {
+                padding: 20px 15px !important;
+            }
+
+            .full-width-leader-card .leader-title-bar {
+                font-size: 0.8em !important;
+                padding: 6px 10px !important;
+                top: 12px !important;
+                right: 12px !important;
+                min-width: 100px !important;
+            }
+
+            .full-width-leader-card .leader-name {
+                font-size: 1.2em !important;
+                margin-top: 10px !important;
+            }
+
+            .full-width-leader-card .leader-location {
+                font-size: 0.85em !important;
+                margin-bottom: 10px !important;
+            }
+
+            .full-width-leader-card .leader-description {
+                font-size: 0.8em !important;
+                font-family: Arial, Helvetica, sans-serif !important;
+                max-height: 61px !important;
+                transition: max-height 750ms linear !important;
+            }
+            
+            .full-width-leader-card.expanded .leader-description {
+                max-height: 2000px !important;
+                transition: max-height 750ms ease-out !important;
+            }
+            
+            .full-width-leader-card .leader-description:not(.expanded)::after {
+                height: 40px !important;
+            }
+            
+            .read-more-btn {
+                font-size: 0.8em !important;
+                padding: 8px 20px !important;
+                margin-top: auto !important;
+            }
         }
 
     </style>
@@ -2509,56 +3145,69 @@
         </div>
         
         <!-- כרטיסיה בהירה מתחת למצגת -->
-        <div style="width: 100%; background-color: #f3eed7; padding: 30px 40px; margin: 0; margin-top: -50px; position: relative; z-index: 998; display: flex; align-items: flex-start; gap: 40px; transition: transform 0.1s ease-out;">
-            <!-- טקסט בצד ימין -->
-            <div style="flex: 1; max-width: 50%; text-align: right;">
-                <!-- תת-כותרת -->
-                <h2 class="hero-text-subtitle" style="font-size: 2.2em; font-weight: bold; margin-bottom: 25px; font-family: 'Frank Ruhl Libre', serif; color: #333333; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); text-align: center;">
-                    איגוד עמלים
-                </h2>
+        <div style="width: 100%; background-color: #f3eed7; padding: 60px 40px; margin: 0; margin-top: -50px; position: relative; z-index: 998; transition: transform 0.1s ease-out;">
+            <!-- תת-כותרת -->
+            <h2 class="hero-text-subtitle" style="font-size: 2.2em; font-weight: bold; margin-bottom: 40px; font-family: 'Frank Ruhl Libre', serif; color: #333333; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); text-align: center; width: 100%;">
+                איגוד עמלים
+            </h2>
+            
+            <!-- טקסט תיאור עם אפקט הקלדה על כל רוחב המסך - גובה קבוע -->
+            <div class="hero-text-description" style="width: 100%; max-width: 100%; text-align: center; padding: 0 20px; box-sizing: border-box; min-height: 420px; height: 420px; position: relative; overflow: hidden;">
+                <p id="typewriter-text-1" class="typewriter-text" style="font-size: 1.6em; line-height: 1.8; margin-bottom: 30px; font-family: 'Frank Ruhl Libre', serif; font-weight: normal; color: black; text-align: right; direction: rtl; width: 100%; max-width: 100%; min-height: 150px; position: relative; padding-top: 0;"></p>
                 
-                <!-- טקסט תיאור עם אפקט הקלדה -->
-                <div class="hero-text-description" style="min-height: 280px;">
-                    <p id="typewriter-text-1" class="typewriter-text" style="font-size: 1.6em; line-height: 1.2; margin-bottom: 20px; font-family: 'Frank Ruhl Libre', serif; font-weight: normal; color: black;"></p>
-                    
-                    <p id="typewriter-text-2" class="typewriter-text" style="font-size: 1.6em; line-height: 1.2; margin-bottom: 20px; font-family: 'Frank Ruhl Libre', serif; font-weight: normal; color: black;"></p>
-                </div>
+                <p id="typewriter-text-2" class="typewriter-text" style="font-size: 1.6em; line-height: 1.8; margin-bottom: 20px; font-family: 'Frank Ruhl Libre', serif; font-weight: normal; color: black; text-align: right; direction: rtl; width: 100%; max-width: 100%; min-height: 150px; position: relative; padding-top: 0;"></p>
             </div>
-            
-            
         </div>
         
-        <!-- קונטיינר עם 3 עיגולים עם תמונות - המשך של הקונטיינר שמעליו -->
-        <div style="width: 100%; background-color: #f3eed7; padding: 80px 0; margin: 0; display: flex; justify-content: space-between; align-items: center;">
-            <!-- עיגול ראשון עם תמונה - 33% -->
-            <div style="width: 33.33%; display: flex; justify-content: center; align-items: center;">
-                <div style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-                    <div style="width: 200px; height: 200px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; overflow: hidden;">
-                        <img src="https://i.postimg.cc/dV8R5bmG/msywn-ltmwnwt-prwpyl-sl-prz.png" alt="הרב נתנאל פרץ שליטא" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;">
+        <!-- קונטיינר עם כרטיסיות כההות לראשי האיגוד -->
+        <div class="full-width-leader-card-container">
+            <!-- כרטיסיה ראשונה - הרב נתנאל פרץ -->
+            <div class="full-width-leader-card">
+                <img src="https://i.postimg.cc/dV8R5bmG/msywn-ltmwnwt-prwpyl-sl-prz.png" alt="הרב נתנאל פרץ שליטא" class="leader-image">
+                <div class="leader-content-section">
+                    <div class="leader-title-bar">יו"ר האיגוד</div>
+                    <div class="leader-name">הרב נתנאל פרץ שליט"א</div>
+                    <div class="leader-location">ירושלים.</div>
+                    <div class="leader-description">
+                        <p>בוגר ישיבת תורת זאב (סולבייצי'ק) וכולל שע"י ישיבת 'עטרת ישראל', מרבני הישיבה הגדולה 'כתר תורה', ומלפנים בישיבת 'רכסים' לצעירים בירושלים ואיש חינוך ותיק.</p>
+                        <p>משמש גם כמנהל אזורי מטעם איגודי בני ישיבות רבים ברחבי ירושלים, ובעיקר האיש שמאחורי התנופה והמהפכה הגדולה בקרב בני הישיבות מהקהילה האתיופית, היוזם ומארגן את כל אשר תחת יד האיגוד ואיש הקשר בבתי גדולי ישראל וראשי הישיבות שליט"א.</p>
                     </div>
-                    <h3 style="font-size: 1.8em; font-weight: bold; margin: 0; font-family: 'Frank Ruhl Libre', serif; color: #333;">ר' נתנאל פרץ שליט"א</h3>
+                    <div class="fade-mask"></div>
+                    <button class="read-more-btn" data-card="1">קרא עוד</button>
                 </div>
             </div>
             
-            <!-- עיגול שני עם תמונה - 33% -->
-            <div style="width: 33.33%; display: flex; justify-content: center; align-items: center;">
-                <div style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-                    <div style="width: 200px; height: 200px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; overflow: hidden;">
-                        <img src="https://i.postimg.cc/Cxyd6dmc/nsywn-ltmwnwt-prwpyl-sl-nysym.png" alt="הרב ניסים יברקן שליטא" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;">
+            <!-- כרטיסיה שנייה - הרב ניסים יברקן -->
+            <div class="full-width-leader-card">
+                <img src="https://i.postimg.cc/Cxyd6dmc/nsywn-ltmwnwt-prwpyl-sl-nysym.png" alt="הרב ניסים יברקן שליטא" class="leader-image">
+                <div class="leader-content-section">
+                    <div class="leader-title-bar">מנהל האיגוד</div>
+                    <div class="leader-name">הרב ניסים יברקן שליט"א</div>
+                    <div class="leader-location">נתיבות.</div>
+                    <div class="leader-description">
+                        <p>בוגר ישיבת 'אמיתה של תורה' בראשות רה"י הגר"י עיני שליט"א. אברך כולל בנתיבות, שותף בהקמת פרויקטים ומיזמים חינוכיים רבים.</p>
+                        <p>במסגרת האיגוד - יזם וחיבר בין בני הישיבות מכל חלקי הארץ, ומיסד יחד עם הרב עודד תמנה את הקמת האיגוד בעבודה איטית ומחושבת, כיום משמש כמנהל ראשי באיגוד ואחראי על תכלול התחומים, תכנון והפקת אירועים, כתיבת התכנים, שיווק תקשורתי וניהול מרכז ההכוון והייעוץ, כאשר בתחום זה עשה שימוש וצבר ניסיון רב במסגרת לימודיו אצל הג"ר משה בויאר שליט"א במרכז ההכשרה ליועצים "ויועצינו כבתחילה".</p>
                     </div>
-                    <h3 style="font-size: 1.8em; font-weight: bold; margin: 0; font-family: 'Frank Ruhl Libre', serif; color: #333;">ר' ניסים יברקן שליט"א</h3>
+                    <div class="fade-mask"></div>
+                    <button class="read-more-btn" data-card="2">קרא עוד</button>
                 </div>
             </div>
             
-            <!-- עיגול שלישי עם תמונה - 33% -->
-            <div style="width: 33.33%; display: flex; justify-content: center; align-items: center;">
-                <div style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-                    <div style="width: 200px; height: 200px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; overflow: hidden;">
-                        <img src="https://i.postimg.cc/x8bjdX1v/nsywn-ltmwnwt-prwpyl-sl-'wdd-tmnh.png" alt="הרב עודד תמנה שליטא" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;">
+            <!-- כרטיסיה שלישית - הרב עודד תמנה -->
+            <div class="full-width-leader-card">
+                <img src="https://i.postimg.cc/x8bjdX1v/nsywn-ltmwnwt-prwpyl-sl-'wdd-tmnh.png" alt="הרב עודד תמנה שליטא" class="leader-image">
+                <div class="leader-content-section">
+                    <div class="leader-title-bar">מנהל האיגוד</div>
+                    <div class="leader-name">הרב עודד תמנה שליט"א</div>
+                    <div class="leader-location">קריית גת - ירושלים.</div>
+                    <div class="leader-description">
+                        <p>בוגר ישיבות 'תורת משה' ו'באר התלמוד' (יקירי ירושלים), המקורב לרה"י הגאון הגדול רבי חנוך כהן שליט"א. ת"ח עצום המונח היטב בעומקן של המסכתות והסוגיות הישיבתיות.</p>
+                        <p>מחלוצי בני הישיבות מהקהילה האתיופית, מי שמיסד את הקמת האיגוד ומי שאחראי על מערך הקשר מול כל הבחורים ברחבי הארץ, בני הישיבות הקטנות והגדולות, איש הקשר והשטח - 'הפנים של האיגוד' בעולם הישיבות. כמו כן אחראי על הכנת הבחורים והכשרתם לקראת המבחנים המקיפים אצל ראשי הישיבות.</p>
                     </div>
-                    <h3 style="font-size: 1.8em; font-weight: bold; margin: 0; font-family: 'Frank Ruhl Libre', serif; color: #333;">ר' עודד תמנה שליט"א</h3>
+                    <div class="fade-mask"></div>
+                    <button class="read-more-btn" data-card="3">קרא עוד</button>
                 </div>
-            </div>'
+            </div>
         </div>
         
         <!-- Footer -->
@@ -4109,6 +4758,7 @@
                 }
                 let i = 0;
                 element.textContent = '';
+                element.classList.add('typing'); // הוספת class להצגת cursor
                 
                 function type() {
                     if (i < text.length) {
@@ -4116,7 +4766,10 @@
                         i++;
                         setTimeout(type, speed);
                     } else {
-                        // סיום הקלדה
+                        // סיום הקלדה - הסרת cursor
+                        setTimeout(() => {
+                            element.classList.remove('typing');
+                        }, 300);
                         resolve();
                     }
                 }
@@ -4128,8 +4781,8 @@
             if (typewriterStarted) return;
             typewriterStarted = true;
             
-            await typeWriter('typewriter-text-1', typewriterTexts[0], 15);
-            await typeWriter('typewriter-text-2', typewriterTexts[1], 15);
+            await typeWriter('typewriter-text-1', typewriterTexts[0], 20);
+            await typeWriter('typewriter-text-2', typewriterTexts[1], 20);
         }
         
         // התחלת האפקט כשגוללים לאזור הטקסט
@@ -4146,6 +4799,28 @@
         if (typewriterSection) {
             typewriterObserver.observe(typewriterSection);
         }
+        
+        // ניהול כפתורי "קרא עוד" בכרטיסיות ראשי האיגוד
+        // ניהול כפתורי "קרא עוד" בכרטיסיות ראשי האיגוד - כמו unfold-box
+        const readMoreButtons = document.querySelectorAll('.read-more-btn');
+        
+        readMoreButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.full-width-leader-card');
+                const isCurrentlyOpen = card && card.classList.contains('open');
+                
+                if (card && !isCurrentlyOpen) {
+                    // סגירה ופתיחה באותו זמן - כל השינויים באותו בלוק
+                    document.querySelectorAll('.full-width-leader-card').forEach(c => c.classList.remove('open'));
+                    readMoreButtons.forEach(btn => btn.textContent = 'קרא עוד');
+                    card.classList.add('open');
+                    this.textContent = 'סגור';
+                } else if (card) {
+                    card.classList.remove('open');
+                    this.textContent = 'קרא עוד';
+                }
+            });
+        });
 
     </script>
 
@@ -5017,6 +5692,32 @@
             if (e.key === 'PrintScreen') {
                 navigator.clipboard.writeText('');
             }
+        });
+
+        // אנימציה לפי גלילה לכרטיסיות ראשי האיגוד
+        const leaderCards = document.querySelectorAll('.full-width-leader-card');
+        
+        const observerOptions = {
+            threshold: 0.2, // האנימציה תתחיל כש-20% מהכרטיסיה נכנסת לתצוגה
+            rootMargin: '0px'
+        };
+        
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // הוספת delay קטן לכל כרטיסיה כדי ליצור אפקט של רצף
+                    setTimeout(() => {
+                        entry.target.classList.add('animate');
+                    }, index * 150); // 150ms delay בין כל כרטיסיה
+                    // מפסיקים לעקוב אחרי הכרטיסיה אחרי שהאנימציה הופעלה
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // התחלת מעקב אחרי כל הכרטיסיות
+        leaderCards.forEach(card => {
+            cardObserver.observe(card);
         });
 
     </script>
