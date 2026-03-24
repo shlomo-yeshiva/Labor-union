@@ -318,7 +318,7 @@
             justify-content: center;
             align-items: flex-start;
             gap: 2%;
-            background-color: #f3eed7;
+            background-color: #F5F5DC;
             position: relative;
         }
         
@@ -660,6 +660,7 @@
             overflow-y: auto; /* גלילה אנכית מותרת */
             z-index: 0; /* שכבה נמוכה - מתחת לתמונה */
             position: relative; /* מיקום יחסי */
+            background-color: #F5F5DC; /* צבע אחיד כמו וילון הניווט */
         }
 
         body.home-active { /* כשדף הבית פעיל - ביטול גלילה בכל הדף */
@@ -1461,7 +1462,7 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            background: #F0F0E6;
+            background: #F5F5DC;
             clip-path: polygon(70% 0, 100% 0, 100% 100%, 20% 100%);
             display: flex;
             align-items: center;
@@ -2389,6 +2390,96 @@
             text-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
         }
 
+        /* עיצוב כרטיסיות מכתבים - סגנון אתר חדשות עם אפקט hover */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .letter-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 3px solid #D4AF37;
+            aspect-ratio: 1 / 1.4;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3), 0 15px 35px rgba(0, 0, 0, 0.25);
+            border-color: #B8860B;
+        }
+
+        .letter-card-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+        }
+
+        .letter-card-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .letter-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 25px 20px;
+            text-align: right;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            z-index: 2;
+        }
+
+        .letter-card:hover .letter-card-overlay {
+            transform: translateY(0);
+        }
+
+        .letter-card-title {
+            font-size: 22px;
+            font-weight: bold;
+            font-family: 'Frank Ruhl Libre', serif;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .letter-card-subtitle {
+            font-size: 12px; /* 10px קטן מהכותרת (22px) */
+            opacity: 0.9;
+            font-family: 'Frank Ruhl Libre', serif;
+        }
+
+        @media (max-width: 768px) {
+            .letters-grid {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+            .letter-card-title {
+                font-size: 18px;
+            }
+            .letter-card-subtitle {
+                font-size: 10px;
+            }
+        }
+
         /* וידוא שה-footer יופיע בכל הדפים */
         footer.footer {
             display: block !important;
@@ -2610,7 +2701,7 @@
             }
             
             /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
-            .hero-section + div[style*="background-color: #f3eed7"] {
+            .hero-section + div[style*="background-color: #F5F5DC"] {
                 padding: 40px 10px !important;
             }
             
@@ -2728,7 +2819,7 @@
             }
             
             /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
-            .hero-section + div[style*="background-color: #f3eed7"] {
+            .hero-section + div[style*="background-color: #F5F5DC"] {
                 padding: 50px 15px !important;
             }
             
@@ -2776,7 +2867,7 @@
             }
             
             /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
-            .hero-section + div[style*="background-color: #f3eed7"] {
+            .hero-section + div[style*="background-color: #F5F5DC"] {
                 padding: 60px 30px !important;
             }
             
@@ -2826,7 +2917,7 @@
             }
             
             /* קונטיינר עם כרטיסיות מלאות רוחב לראשי האיגוד */
-            .hero-section + div[style*="background-color: #f3eed7"] {
+            .hero-section + div[style*="background-color: #F5F5DC"] {
                 padding: 30px 5px !important;
             }
             
@@ -3105,7 +3196,7 @@
             </div>
             
             <!-- המילה עמלים בצד ימין של המצגת -->
-            <div style="position: absolute; top: 25%; right: 5%; z-index: 9999; text-align: right;">
+            <div style="position: absolute; top: 25%; right: 5%; z-index: 9999; text-align: right; background-color: #F5F5DC; padding: 30px 40px; border-radius: 0;">
                 <h1 id="amalim-title" style="font-size: 12em; font-weight: normal; margin: 0; font-family: 'EFT_Devash_Heavy', serif; color: black; line-height: 1; transform: scaleY(1.2); opacity: 0;">
                     עמלים
                 </h1>
@@ -3145,7 +3236,7 @@
         </div>
         
         <!-- כרטיסיה בהירה מתחת למצגת -->
-        <div style="width: 100%; background-color: #f3eed7; padding: 60px 40px; margin: 0; margin-top: -50px; position: relative; z-index: 998; transition: transform 0.1s ease-out;">
+        <div style="width: 100%; background-color: #F5F5DC; padding: 60px 40px; margin: 0; margin-top: -50px; position: relative; z-index: 998; transition: transform 0.1s ease-out;">
             <!-- תת-כותרת -->
             <h2 class="hero-text-subtitle" style="font-size: 2.2em; font-weight: bold; margin-bottom: 40px; font-family: 'Frank Ruhl Libre', serif; color: #333333; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); text-align: center; width: 100%;">
                 איגוד עמלים
@@ -4240,115 +4331,72 @@
             </div>
         </h2>
         
-        <div style="max-width: 1400px; margin: 40px auto; padding: 0 20px;">
-            <!-- מכתב ראשון - חכם משה צדקרה -->
-            <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-bottom: 60px;">
-                <!-- הטקסט ליד המכתב -->
-                <div style="flex: 1; min-width: 300px; max-width: 400px;">
-                    <h3 style="color: rgb(2, 3, 48);; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                        מכתב ברכה מהגאון הגדול  
-                    </h3>       
-                    <h2 style="color: rgb(2, 3, 48);; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                         חכם משה צדקה שליט״א 
-                    </h5>
-                    <h2>ראש ישיבת פורת יוסף</h2>
-        </div>
-
-                <!-- המכתב בגודל A5 -->
-                <div style="flex: 0 0 auto; width: 559px; height: 794px; border: none; border-radius: 0; overflow: hidden; box-shadow: none; background: white; position: relative;">
-                    <iframe src="https://drive.google.com/file/d/10dyE_Y68zy-AfcPdZDhdEV9oMGjh2fxz/preview" style="width: 100%; height: 100%; border: none; display: block; background: white; margin: 0; padding: 0;"></iframe>
+        <div class="letters-grid">
+            <!-- מכתב 1 - חכם משה צדקה -->
+            <a href="https://drive.google.com/file/d/10dyE_Y68zy-AfcPdZDhdEV9oMGjh2fxz/view" target="_blank" class="letter-card">
+                <div class="letter-card-preview">
+                    <iframe src="https://drive.google.com/file/d/10dyE_Y68zy-AfcPdZDhdEV9oMGjh2fxz/preview"></iframe>
                 </div>
-        </div>
-
-            <!-- מכתב שני - הגר"ש בצלאלא -->
-            <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
-                <!-- הטקסט ליד המכתב -->
-                <div style="flex: 1; min-width: 300px; max-width: 400px;">
-                    <h3 style="color: #D4AF37; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                        מכתב ברכה מהגר"ש בצלאל שליט"א ראש ישיבת פורת יוסף-העיר העתיקה
-                    </h3>
-                    <p style="color: #8B7355; font-size: 20px; line-height: 1.8; text-align: right; margin-bottom: 20px;">
-                        מכתב ברכה מיוחד ומרומם מהגר"ש בצלאל שליט"א, ראש ישיבת פורת יוסף-העיר העתיקה, לאיגוד עמלים ולבני התורה יוצאי אתיופיה.
-                    </p>
-        </div>
-        
-                <!-- המכתב בגודל A5 -->
-                <div style="flex: 0 0 auto; width: 559px; height: 794px; border: 3px solid #D4AF37; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); background: white; position: relative;">
-                    <iframe src="https://drive.google.com/file/d/1CuktyH1VGcEKFBttlzGjTbcAozOuLE3O/preview" style="width: 100%; height: 100%; border: none; display: block; background: white; margin: 0; padding: 0;"></iframe>
-            </div>
-        </div>
-
-            <!-- מכתב שלישי - הגר"ד כהן -->
-            <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-top: 60px;">
-                <!-- הטקסט ליד המכתב -->
-                <div style="flex: 1; min-width: 300px; max-width: 400px;">
-                    <h3 style="color: #D4AF37; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                        מכתב ברכה מהגר"ד כהן שליט"א ראש ישיבת חברון
-                    </h3>
-                    <p style="color: #8B7355; font-size: 20px; line-height: 1.8; text-align: right; margin-bottom: 20px;">
-                        מכתב ברכה מיוחד ומרומם מהגר"ד כהן שליט"א, ראש ישיבת חברון, לאיגוד עמלים ולבני התורה יוצאי אתיופיה.
-                </p>
-            </div>
-                
-                <!-- המכתב בגודל A5 -->
-                <div style="flex: 0 0 auto; width: 559px; height: 794px; border: 3px solid #D4AF37; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); background: white; position: relative;">
-                    <iframe src="https://drive.google.com/file/d/1LO13iAe_8hkf6U-Vy1sCN1tBnEbSshzK/preview" style="width: 100%; height: 100%; border: none; display: block; background: white; margin: 0; padding: 0;"></iframe>
-            </div>
-        </div>
-
-            <!-- מכתב רביעי - הגר"א סלים וראשי ישיבות נוספים -->
-            <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-top: 60px;">
-                <!-- הטקסט ליד המכתב -->
-                <div style="flex: 1; min-width: 300px; max-width: 400px;">
-                    <h3 style="color: #D4AF37; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                        מכתב ברכה מהגר"א סלים שליט"א ראש ישיבת מאור התורה
-                    </h3>
-                    <p style="color: #8B7355; font-size: 20px; line-height: 1.8; text-align: right; margin-bottom: 20px;">
-                        מכתב ברכה מיוחד ומרומם מהגר"א סלים שליט"א, ראש ישיבת מאור התורה, חתומים בצידו הרה"ג ר' חנוך כהן שליט"א והגאון הגדול הרה"ג ר' בן ציון אבא שאול שליט"א, לאיגוד עמלים ולבני התורה יוצאי אתיופיה.
-                </p>
-            </div>
-                
-                <!-- המכתב בגודל A5 -->
-                <div style="flex: 0 0 auto; width: 559px; height: 794px; border: 3px solid #D4AF37; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); background: white; position: relative;">
-                    <iframe src="https://drive.google.com/file/d/1nHErUaNbC_3k1NfnJhhCh9rKIGE4yyOa/preview" style="width: 100%; height: 100%; border: none; display: block; background: white; margin: 0; padding: 0;"></iframe>
-            </div>
-        </div>
-        
-            <!-- מכתב חמישי - הגר"מ הלל הירש והגאון הרב סלים -->
-            <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-top: 60px;">
-                <!-- הטקסט ליד המכתב -->
-                <div style="flex: 1; min-width: 300px; max-width: 400px;">
-                    <h3 style="color: #D4AF37; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                        מכתב ברכה מהגר"מ הלל הירש שליט"א והגאון הרב סלים שליט"א
-                    </h3>
-                    <p style="color: #8B7355; font-size: 20px; line-height: 1.8; text-align: right; margin-bottom: 20px;">
-                        מכתב ברכה מיוחד ומרומם מהגר"מ הלל הירש שליט"א והגאון הרב סלים שליט"א, לאיגוד עמלים ולבני התורה יוצאי אתיופיה.
-                </p>
-            </div>
-                
-                <!-- המכתב בגודל A5 -->
-                <div style="flex: 0 0 auto; width: 559px; height: 794px; border: 3px solid #D4AF37; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); background: white; position: relative;">
-                    <iframe src="https://drive.google.com/file/d/16yrphdo7iblNs0qo6loIgMnENGNy0pAt/preview" style="width: 100%; height: 100%; border: none; display: block; background: white; margin: 0; padding: 0;"></iframe>
-            </div>
-        </div>
-        
-            <!-- מכתב שישי - הגאון הגדול ר' בניהו שמואלי -->
-            <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-top: 60px;">
-                <!-- הטקסט ליד המכתב -->
-                <div style="flex: 1; min-width: 300px; max-width: 400px;">
-                    <h3 style="color: #D4AF37; font-size: 32px; font-weight: 900; margin-bottom: 30px; text-align: right; line-height: 1.4;">
-                        מכתב ברכה מהגאון הגדול ראש ישיבת המקובלים ר' בניהו שמואלי שליט"א
-                    </h3>
-                    <p style="color: #8B7355; font-size: 20px; line-height: 1.8; text-align: right; margin-bottom: 20px;">
-                        מכתב ברכה מיוחד ומרומם מהגאון הגדול ראש ישיבת המקובלים ר' בניהו שמואלי שליט"א, לאיגוד עמלים ולבני התורה יוצאי אתיופיה.
-                    </p>
+                <div class="letter-card-overlay">
+                    <div class="letter-card-title">מכתב מהגאון הגדול חכם משה צדקה שליט"א</div>
+                    <div class="letter-card-subtitle">ראש ישיבת פורת יוסף</div>
                 </div>
-                
-                <!-- המכתב בגודל A5 -->
-                <div style="flex: 0 0 auto; width: 559px; height: 794px; border: 3px solid #D4AF37; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); background: white; position: relative;">
-                    <iframe src="https://drive.google.com/file/d/15FXsrUYB5PNrvkFXXULBAE_siYvInGl_/preview" style="width: 100%; height: 100%; border: none; display: block; background: white; margin: 0; padding: 0;"></iframe>
+            </a>
+
+            <!-- מכתב 2 - הגר"ש בצלאל -->
+            <a href="https://drive.google.com/file/d/1CuktyH1VGcEKFBttlzGjTbcAozOuLE3O/view" target="_blank" class="letter-card">
+                <div class="letter-card-preview">
+                    <iframe src="https://drive.google.com/file/d/1CuktyH1VGcEKFBttlzGjTbcAozOuLE3O/preview"></iframe>
                 </div>
-            </div>
+                <div class="letter-card-overlay">
+                    <div class="letter-card-title">מכתב מהגאון הגדול הגר"ש בצלאל שליט"א</div>
+                    <div class="letter-card-subtitle">ראש ישיבת פורת יוסף-העיר העתיקה</div>
+                </div>
+            </a>
+
+            <!-- מכתב 3 - הגר"ד כהן -->
+            <a href="https://drive.google.com/file/d/1LO13iAe_8hkf6U-Vy1sCN1tBnEbSshzK/view" target="_blank" class="letter-card">
+                <div class="letter-card-preview">
+                    <iframe src="https://drive.google.com/file/d/1LO13iAe_8hkf6U-Vy1sCN1tBnEbSshzK/preview"></iframe>
+                </div>
+                <div class="letter-card-overlay">
+                    <div class="letter-card-title">מכתב מהגאון הגדול הגר"ד כהן שליט"א</div>
+                    <div class="letter-card-subtitle">ראש ישיבת חברון</div>
+                </div>
+            </a>
+
+            <!-- מכתב 4 - הגר"א סלים -->
+            <a href="https://drive.google.com/file/d/1nHErUaNbC_3k1NfnJhhCh9rKIGE4yyOa/view" target="_blank" class="letter-card">
+                <div class="letter-card-preview">
+                    <iframe src="https://drive.google.com/file/d/1nHErUaNbC_3k1NfnJhhCh9rKIGE4yyOa/preview"></iframe>
+                </div>
+                <div class="letter-card-overlay">
+                    <div class="letter-card-title">מכתב מהגאון הגדול הגר"א סלים שליט"א</div>
+                    <div class="letter-card-subtitle">ראש ישיבת מאור התורה</div>
+                </div>
+            </a>
+
+            <!-- מכתב 5 - הגר"מ הלל הירש והגאון הרב סלים -->
+            <a href="https://drive.google.com/file/d/16yrphdo7iblNs0qo6loIgMnENGNy0pAt/view" target="_blank" class="letter-card">
+                <div class="letter-card-preview">
+                    <iframe src="https://drive.google.com/file/d/16yrphdo7iblNs0qo6loIgMnENGNy0pAt/preview"></iframe>
+                </div>
+                <div class="letter-card-overlay">
+                    <div class="letter-card-title">מכתב מהגר"מ הלל הירש שליט"א והגאון הרב סלים שליט"א</div>
+                    <div class="letter-card-subtitle">מנהיג עולם הישיבות וראש ישיבת מאור התורה</div>
+                </div>
+            </a>
+
+            <!-- מכתב 6 - ר' בניהו שמואלי -->
+            <a href="https://drive.google.com/file/d/15FXsrUYB5PNrvkFXXULBAE_siYvInGl_/view" target="_blank" class="letter-card">
+                <div class="letter-card-preview">
+                    <iframe src="https://drive.google.com/file/d/15FXsrUYB5PNrvkFXXULBAE_siYvInGl_/preview"></iframe>
+                </div>
+                <div class="letter-card-overlay">
+                    <div class="letter-card-title">מכתב מהגאון הגדול ר' בניהו שמואלי שליט"א</div>
+                    <div class="letter-card-subtitle">ראש ישיבת המקובלים</div>
+                </div>
+            </a>
         </div>
     </div>
 
@@ -5637,7 +5685,7 @@
         window.addEventListener('scroll', () => {
             const videoCard = document.getElementById('video-card');
             const videoParallax = document.getElementById('video-parallax');
-            const mainCard = document.querySelector('div[style*="background-color: #f3eed7"]');
+            const mainCard = document.querySelector('div[style*="background-color: #F5F5DC"]');
             const whiteContainer = document.querySelector('div[style*="background-color: #f8f9fa"]');
             
             if (videoCard && videoParallax && mainCard && whiteContainer) {
